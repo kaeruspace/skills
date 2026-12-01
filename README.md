@@ -1,26 +1,23 @@
 # Doubt
 
-Language models agree with user proposals by default and validate flawed premises with polite praise. **Doubt** does the opposite. It runs an in-flight adversarial review biased to disprove claims before non-trivial changes take effect.
+Language models agree with proposals by default and add unnecessary complexity. **Doubt** pairs lightweight decision hygiene with an inline adversarial pass—simplifying and falsifying non-trivial plans, architecture, and claims before you commit.
 
 ## When to Use
 
-- **Non-trivial architecture, state transitions, or boundary crossings.**
-- **Invariants compilers cannot verify**, such as concurrency, ordering, or idempotence.
-- **Irreversible changes**, such as schema migrations, public APIs, or production deployments.
-- **Any confident assertion** cheaper to cross-examine now than to debug later.
+- **Always-on posture**: Keep decisions minimal, trace their full blast radius, and question unjustified complexity.
+- **High-stakes or irreversible choices**: Migrations, public APIs, security boundaries, or commitments that are costly to undo.
+- **Uncertain assumptions or doubts**: Any time a plan feels overbuilt, confident, or off-track.
 
-## The Review Cycle
+## The Cold Doubt Pass
 
-Run `@doubt` on any non-trivial proposal, plan, or code diff.
+Run `@doubt` (or `/doubt`) on any proposal, plan, or decision:
 
-1. **State the claim**: Define the expected behavior and concrete operational risk in two lines (`CLAIM` & `RISK`).
-2. **Extract artifact and contract**: Separate the isolated diff or proposal from its explicit constraints, stripping all author rationalizations.
-3. **Run adversarial doubt**: Prompt an isolated reviewer to find flaws under the contract without seeing the author's claim or reasoning.
-4. **Reconcile findings**: Classify findings strictly by precedence order (`Contract misread` → `Actionable defect` → `Conscious trade-off` → `Noise`).
-5. **Stop**: Finish on clean findings, user approval, or three bounded cycles maximum before escalating to the user.
+1. **Frame and isolate**: State a one-line `CLAIM` and `RISK`, then separate the minimal `Proposal`, `Contract`, and raw `Facts` (without prior rationale).
+2. **Attack cold**: Inspect the isolated unit as a skeptical outsider for excess scope, unstated assumptions, boundary breaks, and failure modes.
+3. **Reconcile and stop**: Classify findings strictly (`Contract gap` → `Actionable flaw` → `Trade-off` → `Noise`) across up to 3 bounded passes, then summarize skipped checks and open risks.
 
 ### Install Doubt
 
 ```bash
-npx skills add kaeruspace/skills -y
+npx skills add kaeruspace/skills
 ```

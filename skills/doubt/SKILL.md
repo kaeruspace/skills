@@ -1,58 +1,55 @@
 ---
 name: doubt
-description: Blind adversarial review to falsify a plan or decision before committing. Use for irreversible commitments, unverified assumptions, cross-boundary dependencies, or unfamiliar domains.
+description: Falsify and simplify non-trivial decisions, plans, and architecture before committing. Use for high-stakes choices, uncertain assumptions, overbuilt proposals, or doubts about the current direction.
 ---
 
 # Doubt
 
-Falsify a plan or decision with a blind adversarial review before committing.
+Simplify before you build, and falsify before you commit. Apply to non-trivial decisions, plans, architecture, and claims; act directly on mechanical or unambiguous routine steps.
 
-## Cycle
+## Always-on posture
 
-### 1. Frame & package
+- **Smallest complete**: Solve the whole problem with the least new complexity. Question the premise—push back on any part the need does not justify, and include only what the current goal requires. Reuse existing systems and delete before adding. If a smaller option exists, name it in one line.
+- **Full blast radius**: Trace every boundary a decision touches (consumers, workflows, data exposure or loss, irreversible commitments) before committing. Protect trust boundaries, data integrity, security, accessibility, and stated requirements.
+- **Adversarial check**: Treat confident momentum as a blind spot. Test assumptions against raw facts before accepting them.
 
-Write a one-line `CLAIM` (expected outcome) and `RISK` (how it fails) to sharpen what you are betting on; clarify the decision first if it does not fit.
+## Cold doubt pass
 
-Package a **blind** review unit sized for one pass (decompose oversized plans first), holding only:
+Run this 3-step pass on high-stakes or irreversible choices, or whenever the user invokes `doubt` or questions the direction.
 
-- **Artifact:** the plan, decision, or proposal.
-- **Contract:** goals, constraints, and non-negotiables.
-- **Context:** raw facts and counter-evidence (limits, prior failures, conflicting commitments).
+### 1. Frame and isolate
 
-Done when `CLAIM` and `RISK` are one line each, and the package holds only the single-pass artifact, contract, and raw context (keeping `CLAIM`, `RISK`, and rationale out).
+Write a one-line `CLAIM` (what we expect to hold) and `RISK` (what breaks if wrong); clarify the decision first if either needs more than one line.
 
-### 2. Run blind review
+Package a cold review unit holding only:
+- **Proposal**: the minimal decision or plan.
+- **Contract**: goals, constraints, and non-negotiables.
+- **Facts**: raw evidence, limits, and counter-evidence (leaving prior rationale out).
 
-Send the blind package to an isolated reviewer subagent or fresh session using this prompt verbatim:
+Done when `CLAIM`, `RISK`, Proposal, Contract, and raw Facts stand on their own.
 
-```text
-Adversarial review. Assume the author is overconfident and falsify this artifact against the contract.
-Hunt for unstated assumptions, unmet constraints, missing contingencies, hidden dependencies or misaligned incentives, irreversible traps, and failures under stress or change.
-Report concrete flaws only, or state that thorough inspection found none. Do not summarize or validate strengths.
+### 2. Attack cold
 
-Artifact:
-<paste artifact>
+Inspect the isolated unit as a skeptical outsider assuming overconfidence. Hunt concrete flaws only:
+- Excess scope (parts failing the *smallest complete* test)
+- Unstated assumptions or unverified claims
+- Unmet constraints, broken boundaries, or hidden coupling
+- Irreversible traps and failure modes under stress or change
 
-Contract:
-<paste contract>
+Done when concrete flaws are listed or thorough inspection finds none.
 
-Context (if any):
-<paste raw facts and counter-evidence>
-```
+### 3. Reconcile and stop
 
-If unable to spawn an isolated reviewer, escalate to the user or self-review with this prompt and mark the result **degraded**.
-
-Done when the reviewer returns a flaws-only report or confirms none were found.
-
-### 3. Reconcile & stop
-
-Verify every finding against source facts, then resolve in strict precedence order:
-
+Verify every flaw against source facts and resolve in strict order:
 1. **Contract gap** — constraint was missing or ambiguous: update the contract and re-run Step 2.
-2. **Actionable flaw** — real error or gap: revise the artifact and restart from Step 1.
-3. **Trade-off** — real risk worth accepting: record it for the user.
-4. **Noise** — false due to missing context: verify, discard, and add missing context to the contract if needed.
+2. **Actionable flaw** — real error, missed boundary, or excess complexity: revise the proposal and restart from Step 1.
+3. **Trade-off** — real risk worth accepting: document its limit and when to revisit.
+4. **Noise** — false given verified facts: discard and note any missing context in the contract.
 
-Stop when a pass finds no flaws (or only noise/trivial items), the user accepts the artifact, two cycles yield real findings with none actionable, or three cycles finish unresolved (escalate remaining issues to the user, or return to Step 1 to decompose an oversized artifact).
+Stop when a pass finds no actionable flaws, the user accepts the risk, or 3 passes leave issues unresolved (escalate blockers instead of grinding).
 
-Done when every finding is classified, required updates are looped, and the user receives the `CLAIM`/`RISK`, review status (clean, trade-offs accepted, escalated, or degraded), and any open trade-offs or blockers.
+Done when every finding is resolved or escalated.
+
+## Reply shape
+
+Keep the explanation readable in one pass. End with 1–2 lines naming what you skipped or left unverified, and any risk or trade-off the user must know.
