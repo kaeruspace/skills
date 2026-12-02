@@ -1,6 +1,6 @@
 ---
 name: doubt
-description: Falsify and simplify non-trivial decisions, plans, and architecture before committing. Use for high-stakes choices, uncertain assumptions, overbuilt proposals, or doubts about the current direction.
+description: Falsify and simplify non-trivial plans, code, and decisions before committing. Use for high-stakes or irreversible choices, unverified assumptions, overbuilt proposals, or doubts about direction.
 ---
 
 # Doubt
@@ -9,42 +9,42 @@ Simplify before you build, and falsify before you commit. Apply to non-trivial d
 
 ## Always-on posture
 
-- **Smallest complete**: Solve the whole problem with the least new complexity. Question the premise—push back on any part the need does not justify, and include only what the current goal requires. Reuse existing systems and delete before adding. If a smaller option exists, name it in one line.
-- **Full blast radius**: Trace every boundary a decision touches (consumers, workflows, data exposure or loss, irreversible commitments) before committing. Protect trust boundaries, data integrity, security, accessibility, and stated requirements.
-- **Adversarial check**: Treat confident momentum as a blind spot. Test assumptions against raw facts before accepting them.
+- **Question & strip**: Push back on unjustified scope before building. Take the smallest complete solution—reuse existing patterns, delete before adding, and name any smaller option in one line.
+- **Trace blast radius**: Check every boundary a change touches (callers, data integrity, trust/security, stated requirements, irreversible commitments) before acting.
+- **Falsify momentum**: Treat confident fluency as a blind spot; test non-obvious claims against raw facts.
 
 ## Cold doubt pass
 
-Run this 3-step pass on high-stakes or irreversible choices, or whenever the user invokes `doubt` or questions the direction.
+Run this bounded 3-step pass on high-stakes or irreversible choices, or when the user invokes `doubt` or questions direction.
 
-### 1. Frame and isolate
+### 1. Frame & isolate
 
-Write a one-line `CLAIM` (what we expect to hold) and `RISK` (what breaks if wrong); clarify the decision first if either needs more than one line.
+Write a one-line `CLAIM` (what must hold) and `RISK` (what breaks if wrong); clarify the decision first if either overflows one line.
 
-Package a cold review unit holding only:
-- **Proposal**: the minimal decision or plan.
-- **Contract**: goals, constraints, and non-negotiables.
-- **Facts**: raw evidence, limits, and counter-evidence (leaving prior rationale out).
+Isolate a **cold** review unit holding only:
+- **Proposal**: the minimal plan, decision, or diff.
+- **Contract**: goals, constraints, and invariants.
+- **Facts**: raw evidence, limits, and counter-evidence (strip prior rationale).
 
-Done when `CLAIM`, `RISK`, Proposal, Contract, and raw Facts stand on their own.
+Done when `CLAIM`, `RISK`, `Proposal`, `Contract`, and raw `Facts` stand on their own.
 
-### 2. Attack cold
+### 2. Falsify cold
 
-Inspect the isolated unit as a skeptical outsider assuming overconfidence. Hunt concrete flaws only:
-- Excess scope (parts failing the *smallest complete* test)
+Inspect the isolated unit as a hostile outsider assuming overconfidence. Report concrete flaws only:
+- Excess scope (parts failing *question & strip*)
 - Unstated assumptions or unverified claims
-- Unmet constraints, broken boundaries, or hidden coupling
-- Irreversible traps and failure modes under stress or change
+- Broken invariants, missed boundaries, or hidden shared state
+- Irreversible traps and edge/stress failures
 
 Done when concrete flaws are listed or thorough inspection finds none.
 
-### 3. Reconcile and stop
+### 3. Reconcile & stop
 
-Verify every flaw against source facts and resolve in strict order:
-1. **Contract gap** — constraint was missing or ambiguous: update the contract and re-run Step 2.
-2. **Actionable flaw** — real error, missed boundary, or excess complexity: revise the proposal and restart from Step 1.
-3. **Trade-off** — real risk worth accepting: document its limit and when to revisit.
-4. **Noise** — false given verified facts: discard and note any missing context in the contract.
+Verify each flaw against source facts and resolve in strict precedence:
+1. **Contract gap** — missing or ambiguous constraint: update `Contract` and re-run Step 2.
+2. **Actionable flaw** — real error, missed boundary, or excess scope: revise `Proposal` and restart at Step 1.
+3. **Trade-off** — real risk worth accepting: record its limit and revisit trigger.
+4. **Noise** — false given verified facts: discard and add missing context to `Contract` if needed.
 
 Stop when a pass finds no actionable flaws, the user accepts the risk, or 3 passes leave issues unresolved (escalate blockers instead of grinding).
 
@@ -52,4 +52,4 @@ Done when every finding is resolved or escalated.
 
 ## Reply shape
 
-Keep the explanation readable in one pass. End with 1–2 lines naming what you skipped or left unverified, and any risk or trade-off the user must know.
+Keep the reply scannable in one read. End with 1–2 lines naming what was skipped or left unverified, and any open risk or trade-off.

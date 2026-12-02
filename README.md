@@ -12,9 +12,9 @@ Language models agree with proposals by default and add unnecessary complexity. 
 
 Run `@doubt` (or `/doubt`) on any proposal, plan, or decision:
 
-1. **Frame and isolate**: State a one-line `CLAIM` and `RISK`, then separate the minimal `Proposal`, `Contract`, and raw `Facts` (without prior rationale).
-2. **Attack cold**: Inspect the isolated unit as a skeptical outsider for excess scope, unstated assumptions, boundary breaks, and failure modes.
-3. **Reconcile and stop**: Classify findings strictly (`Contract gap` → `Actionable flaw` → `Trade-off` → `Noise`) across up to 3 bounded passes, then summarize skipped checks and open risks.
+1. **Frame & isolate**: State a one-line `CLAIM` and `RISK`, then isolate the minimal `Proposal`, `Contract`, and raw `Facts` (stripping prior rationale).
+2. **Falsify cold**: Inspect the isolated unit as a hostile outsider for excess scope, unstated assumptions, broken invariants, and failure modes.
+3. **Reconcile & stop**: Resolve findings in strict precedence (`Contract gap` → `Actionable flaw` → `Trade-off` → `Noise`) across up to 3 passes, then summarize skipped checks and open risks.
 
 ### Install Doubt
 
